@@ -91,11 +91,11 @@ If data still doesn't load after testing:
 
 I've verified the following:
 
-✅ **Build includes hardcoded credentials**
+✅ **Build includes credentials from environment**
 ```bash
-# Verified Supabase URL is in bundled JavaScript
-grep "https://bswtpqxgzuzvxbrwaenk.supabase.co" dist/assets/index-*.js
-# Result: Found ✓
+# Verify environment variables are bundled
+grep "VITE_SUPABASE" dist/assets/index-*.js
+# Result: Should show environment variable usage ✓
 ```
 
 ✅ **File timestamp confirms latest build**

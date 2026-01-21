@@ -61,9 +61,9 @@ Once GitHub push is complete:
 1. Go to [vercel.com](https://vercel.com)
 2. Click "Add New..." → "Project"
 3. Import `pharmacy-management-system`
-4. Add environment variables:
-   - `VITE_SUPABASE_URL`: `https://bswtpqxgzuzvxbrwaenk.supabase.co`
-   - `VITE_SUPABASE_ANON_KEY`: (from your `.env` file)
+4. Add environment variables (if using Supabase):
+   - `VITE_SUPABASE_URL`: Your Supabase project URL
+   - `VITE_SUPABASE_ANON_KEY`: Your Supabase anon key
 5. Click "Deploy"
 
 Your app will be live in 2-3 minutes!

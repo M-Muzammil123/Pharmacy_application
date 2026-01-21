@@ -2,10 +2,6 @@ import { createClient } from '@supabase/supabase-js';
 
 let supabase = null;
 
-// Hardcoded fallback configuration for production builds
-const FALLBACK_SUPABASE_URL = 'https://bswtpqxgzuzvxbrwaenk.supabase.co';
-const FALLBACK_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzd3RwcXhnenV6dnhicndhZW5rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM5ODI1NTgsImV4cCI6MjA3OTU1ODU1OH0.7vtOpleD6pwC14521Ion_ZOirLxgKbwLrOXoujlqgIY';
-
 export const getSupabase = () => {
     if (supabase) return supabase;
 
@@ -26,7 +22,7 @@ export const getSupabase = () => {
         }
     }
 
-    // Priority 2: Environment Variables (Default Service)
+    // Priority 2: Environment Variables
     const envUrl = import.meta.env.VITE_SUPABASE_URL;
     const envKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
@@ -42,19 +38,14 @@ export const getSupabase = () => {
         return supabase;
     }
 
-    // Priority 3: Hardcoded Fallback (Production Build)
-    console.warn('[Supabase] Environment variables not found, using hardcoded fallback');
-    console.log('[Supabase] This is expected in production builds');
-    
-    if (FALLBACK_SUPABASE_URL && FALLBACK_SUPABASE_ANON_KEY) {
-        supabase = createClient(FALLBACK_SUPABASE_URL, FALLBACK_SUPABASE_ANON_KEY);
-        console.log('[Supabase] Successfully initialized with fallback credentials');
-        return supabase;
-    }
-
-    console.error('[Supabase] CRITICAL: No Supabase configuration available!');
-    console.error('[Supabase] App will run in offline mode (localStorage only)');
+    // No credentials available - app will run in localStorage-only mode
+    console.warn('[Supabase] No Supabase credentials found');
+    console.log('[Supabase] App will run in offline mode (localStorage only)');
+    console.log('[Supabase] To enable cloud sync, provide credentials via:');
+    console.log('[Supabase]   1. Environment variables (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY)');
+    console.log('[Supabase]   2. Settings page in the application');
     return null;
+
 };
 
 export const resetSupabase = () => {
